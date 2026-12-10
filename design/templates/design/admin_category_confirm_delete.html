@@ -1,0 +1,22 @@
+{% extends "design/base.html" %}
+{% block title %}Удаление категории - Design.pro{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card border-danger shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h4 text-danger mb-3">Удаление категории</h2>
+          <p>Вы действительно хотите удалить категорию <strong>"{{ category.name }}"</strong>?</p>
+          <div class="alert alert-warning small">
+            Внимание: вместе с категорией будут автоматически удалены все связанные заявки ({{ category.applications.count }} шт.).
+          </div>
+          <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'admin_categories' %}" class="btn btn-outline-secondary">Отмена</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "design/base.html" %}
+{% block title %}Смена статуса заявки - Design.pro{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-3">Смена статуса заявки "{{ application.title }}"</h2>
+          <p class="mb-1"><strong>ФИО заявителя:</strong> {{ application.user.fio|default:application.user.username }}</p>
+          <p class="mb-1"><strong>Категория:</strong> {{ application.category.name }}</p>
+          <p class="mb-3"><strong>Текущий статус:</strong> {{ application.get_status_display }}</p>
+          <p>{{ application.description }}</p>
+          {% if application.room_photo %}
+            <img src="{{ application.room_photo.url }}" class="img-fluid rounded mb-3" style="max-height:240px;" alt="Фото помещения">
+          {% endif %}
+          <hr>
+          <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for err in field.errors %}
+                  <div class="text-danger small">{{ err }}</div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-success">Сохранить статус</button>
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">Назад</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "design/base.html" %}
+{% block title %}Главная - Design.pro{% endblock %}
+{% block content %}
+  <div class="p-4 mb-4 bg-white rounded-3 shadow-sm d-flex flex-wrap justify-content-between align-items-center">
+    <div>
+      <h1 class="display-6 fw-bold mb-1">Студия дизайна интерьеров Design.pro</h1>
+      <p class="text-muted mb-0">Разработка современных интерьеров жилых и коммерческих помещений.</p>
+    </div>
+    <div class="text-end mt-3 mt-md-0">
+      <div class="badge bg-warning text-dark fs-6 px-3 py-2">
+        Заявок в работе: {{ in_progress_count }}
+      </div>
+    </div>
+  </div>
+
+  <h2 class="h4 mb-3">Последние выполненные работы</h2>
+  {% if completed_applications %}
+    <div class="row g-4">
+      {% for app in completed_applications %}
+        <div class="col-md-6 col-lg-3">
+          <div class="card h-100 shadow-sm">
+            {% if app.design_photo %}
+              <img src="{{ app.design_photo.url }}" class="card-img-top" alt="{{ app.title }}">
+            {% elif app.room_photo %}
+              <img src="{{ app.room_photo.url }}" class="card-img-top" alt="{{ app.title }}">
+            {% endif %}
+            <div class="card-body">
+              <span class="badge bg-success mb-2">{{ app.category.name }}</span>
+              <h5 class="card-title">{{ app.title }}</h5>
+              <p class="card-text small text-muted">{{ app.created_at|date:"d.m.Y H:i" }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-secondary">Пока нет выполненных заявок.</div>
+  {% endif %}
+{% endblock %}
