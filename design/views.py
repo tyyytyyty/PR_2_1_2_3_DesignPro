@@ -51,7 +51,7 @@ def register_view(request):
 class CustomLoginView(LoginView):
     template_name = 'design/login.html'
     authentication_form = UserLoginForm
-    redirect_authenticated_user = True
+    redirect_authenticated_user = False
 
 
 class CustomLogoutView(LogoutView):
